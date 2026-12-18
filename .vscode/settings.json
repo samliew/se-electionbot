@@ -4,8 +4,8 @@
   "git.ignoreLimitWarning": true,
   "eslint.validate": ["javascript"],
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
-  },
+    "source.fixAll.eslint": "explicit"
+},
   "[css]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "esbenp.prettier-vscode"

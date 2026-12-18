@@ -201,7 +201,7 @@ export const onMountAddToRoutes = (subapp) => {
 /**
  * @summary gets the Express app server
  * @param {ExpressApp} app Express app
- * @returns {HttpServer|undefined} 
+ * @returns {HttpServer|undefined}
  */
 export const getServer = (app) => {
     return app.get("server");
@@ -214,7 +214,7 @@ export const getServer = (app) => {
  */
 export const getAppAddress = (app) => {
     const info = getServer(app)?.address();
-    
+
     if(typeof info === "object" && info) {
         const { address, port } = info;
         return `${address}:${port}`;
