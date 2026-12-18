@@ -72,7 +72,7 @@ const getRoutesFromRouter = (routes, router, publicPaths, parentPath) => {
     const { stack, } = router;
 
     stack.forEach((item) => {
-        const { route, name, handle } = /** @type {{ route?:IRoute } & ({ name: "router", handle:IRouter }|{ name: "mounted_app", handle:ExpressApp })} */(item);
+        const { route, name, handle } = /** @type {{ route?:IRoute } & ({ name: "router", handle:IRouter }|{ name: "mounted_app", handle:ExpressApp })} */(/** @type {unknown} */(item));
 
         // https://stackoverflow.com/a/28199817/11407695
         if (name === "router") {

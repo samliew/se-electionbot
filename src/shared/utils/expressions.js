@@ -12,7 +12,7 @@ export const safeCapture = (expression, text) => {
 /**
  * @summary matches an ISO8601 timestamp from a given string
  * @param {string} text text to match
- * @param {{ preMatches?: RegExp, postMatches?: RegExp; }} [options] additional config
+ * @param {{ preMatches?: RegExp, postMatches?: RegExp; }} options additional config
  * @returns {string | undefined}
  */
 export const matchISO8601 = (text, { preMatches, postMatches } = { preMatches: undefined, postMatches: undefined }) => {
