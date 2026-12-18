@@ -1,5 +1,5 @@
 import { AllowedHosts } from "chatexchange/dist/Client.js";
-import cheerio from 'cheerio';
+import * as cheerio from 'cheerio';
 import { isOneOf, mapify } from '../shared/utils/arrays.js';
 import { addDates, dateToUtcTimestamp, dateUnitHandlers, daysDiff, getCurrentUTCyear, getMilliseconds, validateDate } from '../shared/utils/dates.js';
 import { matchNumber, safeCapture } from "../shared/utils/expressions.js";

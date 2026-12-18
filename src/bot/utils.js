@@ -1,6 +1,6 @@
 import axios from "axios";
-import cheerio from 'cheerio';
-import entities from 'html-entities';
+import * as cheerio from 'cheerio';
+import { decode } from 'html-entities';
 import { get } from 'https';
 import { JSDOM } from "jsdom";
 import Cache from "node-cache";
@@ -60,7 +60,7 @@ export const unescape = (text) => text.replace(/&lt;/g, "<").replace(/&gt;/g, ">
  * @param {string} html html to textify
  * @returns {string}
  */
-export const textify = (html) => html ? entities.decode(sanitize(html)) : "";
+export const textify = (html) => html ? decode(sanitize(html)) : "";
 
 /**
  * @summary converts HTML tags to markdown

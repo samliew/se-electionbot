@@ -1,4 +1,4 @@
-import entities from "html-entities";
+import { decode } from "html-entities";
 import { partialRight } from "ramda";
 import * as ServerUtils from "../../server/utils.js";
 import { flat } from "../../shared/utils/arrays.js";
@@ -270,7 +270,7 @@ export const listSiteModerators = async (args) => {
     }
 
     const siteHostname = siteMods[0].link.split('/')[2];
-    return sayOtherSiteMods(siteHostname, siteMods, entities.decode);
+    return sayOtherSiteMods(siteHostname, siteMods, decode);
 };
 
 /**

@@ -1,7 +1,7 @@
 import Client from "chatexchange";
 import WE from "chatexchange/dist/WebsocketEvent.js";
 import dotenv from "dotenv";
-import entities from 'html-entities';
+import { decode } from 'html-entities';
 import { startServer } from "../server/index.js";
 import { logActivity, logResponse } from "../shared/utils/bot.js";
 import { isMovedSystemAutoMessage, isOneboxedMessage, prepareMessageForMatching } from "../shared/utils/chat.js";
@@ -565,7 +565,7 @@ use defaults ${defaultChatNotSet}`
                 else responseText = await sayInformedDecision(config, elections, election, preparedMessage, user, me, room);
             }
             else if (isAskedForCurrentMods(preparedMessage, election.apiSlug)) {
-                responseText = await sayCurrentMods(election, entities.decode);
+                responseText = await sayCurrentMods(election, decode);
             }
             else if (isPrivileged && isAskedForUserEligibility(preparedMessage)) {
                 responseText = await sayUserEligibility(config, election, preparedMessage);

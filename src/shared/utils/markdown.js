@@ -1,4 +1,4 @@
-import entities from 'html-entities';
+import { decode } from 'html-entities';
 import MIT from "markdown-it";
 import sanitize from "sanitize-html";
 import { markdownify } from "../../bot/utils.js";
@@ -19,7 +19,7 @@ export const htmlToChatMarkdown = (content) => {
             .replace(/($\s*<pre class="full">|<\/pre>$)/, '').replace(/(?:^|(?:\r\n))/gm, '    ');
     }
 
-    return entities.decode(
+    return decode(
         markdownify(
             sanitize(
                 content.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, "[$2]($1)").trim(),

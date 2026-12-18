@@ -1,4 +1,4 @@
-import entities from 'html-entities';
+import { decode } from 'html-entities';
 import { MS_IN_DAY } from '../../shared/utils/dates.js';
 import { getRandomOops, getRandomOpinionPrefix, RandomArray } from "../random.js";
 import { getUsersCurrentlyInTheRoom, listify, makeURL, pluralize } from "../utils.js";
@@ -141,7 +141,7 @@ export const sayFormerMods = async (_config, _elections, election) => {
     const modURL = makeURL(`moderator${pluralize(numMods)}`, `${siteUrl}/users?tab=moderators`);
 
     return (numMods > 0 ?
-        `The ${numMods} former ${modURL} ${toBe}: ${entities.decode(modNames.join(', '))}.` :
+        `The ${numMods} former ${modURL} ${toBe}: ${decode(modNames.join(', '))}.` :
         `There are no former ${siteName} moderators.`
     );
 };

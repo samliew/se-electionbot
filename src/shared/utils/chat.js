@@ -1,4 +1,4 @@
-import entities from 'html-entities';
+import { decode } from 'html-entities';
 import { JSDOM } from 'jsdom';
 import sanitize from "sanitize-html";
 import { validateDate } from "./dates.js";
@@ -28,7 +28,7 @@ export const stripMentions = (message, username) => {
  * }}
  */
 export const prepareMessageForMatching = (encodedMessage, username) => {
-    const decoded = entities.decode(encodedMessage);
+    const decoded = decode(encodedMessage);
     const prepared = sanitize(
         stripMentions(
             normalizeSpaces(
