@@ -1,6 +1,15 @@
 name: Build
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_integration:
+        description: "Run live integration tests (may fail if SE blocks runner IPs)"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   build:
@@ -16,8 +25,15 @@ jobs:
         run: npm install -g npm@latest # stop showing warnings about the lockfile
       - name: Install dependencies
         run: npm ci
-      - name: Run tests
-        run: npm run test
+      - name: Check invariants
+        run: npm run check:invariants
+      - name: Typecheck
+        run: npm run typecheck:all
+      - name: Run unit tests
+        run: npm run test:unit
+      - name: Run integration tests
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_integration }}
+        run: npm run test:integration
         env:
           STACK_API_KEYS: ${{ secrets.STACK_API_KEYS }}
           HEROKU_API_TOKEN: ${{ secrets.HEROKU_API_TOKEN }}
