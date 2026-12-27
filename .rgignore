@@ -1,0 +1,7 @@
+# Exclude archived plans, historical logs, build outputs, and coverage from agent search
+spec/done/
+spec/archive/
+dist/
+coverage/
+node_modules/
+package-lock.json

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+
+echo "[pre-commit] Running typecheck and invariant checks..."
+npm run typecheck:all
+npm run check:invariants

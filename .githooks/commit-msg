@@ -1,0 +1,16 @@
+#!/bin/sh
+MSG_FILE="$1"
+FIRST_LINE="$(head -n 1 "$MSG_FILE")"
+case "$FIRST_LINE" in
+  [0-9][0-9][0-9][0-9][0-9]\ *)
+    exit 0
+    ;;
+  Merge\ *|Revert\ *)
+    exit 0
+    ;;
+  *)
+    echo "Error: Commit message must start with a 5-digit prefix (e.g. '00004 Short title')." >&2
+    echo "Run: node .agents/skills/se-electionbot-dev/scripts/next-commit-prefix.mjs" >&2
+    exit 1
+    ;;
+esac

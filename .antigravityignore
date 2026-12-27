@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build outputs & caches
+dist/
+coverage/
+.nyc_output/
+.cache/
+
+# Lockfiles & generated assets
+package-lock.json
+*.min.js
+*.min.css
+*.map
+
+# Media, binaries, logs, and data files
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+*.ico
+*.pdf
+*.zip
+*.log
+*.csv
+*.sqlite
+*.db
+
+# Archived & completed specs (read explicitly only when needed)
+spec/done/
+spec/archive/

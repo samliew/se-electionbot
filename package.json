@@ -17,6 +17,8 @@
         "test:integration": "npm run typecheck && mocha -- test/integration/**/*.js",
         "test:unit": "npm run typecheck && mocha -- test/unit/**/*.js",
         "coverage": "c8 mocha",
+        "check:invariants": "node scripts/check-invariants.mjs",
+        "ci": "npm run check:invariants && npm test && npm run build",
         "copy-files": "copyup \"src/server/**/*\" dist/"
     },
     "author": {
