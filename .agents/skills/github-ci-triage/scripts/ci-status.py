@@ -59,7 +59,7 @@ def api(repo, path, token):
     raise RuntimeError("Either GITHUB_TOKEN or an authenticated `gh` CLI is required.")
 
 
-def fetch_log_snippet(repo, job_id, token):
+def fetch_log_snippet(repo, run_id, job_id, token):
     if token:
         url = f"https://api.github.com/repos/{repo}/actions/jobs/{job_id}/logs"
         proc = subprocess.run(
@@ -75,7 +75,7 @@ def fetch_log_snippet(repo, job_id, token):
             return [f"  (failed to download log: curl exit {proc.returncode})"]
     elif shutil.which("gh"):
         proc = subprocess.run(
-            ["gh", "api", f"repos/{repo}/actions/jobs/{job_id}/logs"],
+            ["gh", "run", "view", str(run_id), "--repo", repo, "--job", str(job_id), "--log-failed"],
             capture_output=True, text=True, check=False,
         )
         raw = proc.stdout if proc.returncode == 0 else ""
@@ -119,7 +119,7 @@ def main():
                     failed.append(j)
             for j in failed:
                 print(f"--- Failure snippet: {j['name']} ({j['id']}) ---")
-                for line in fetch_log_snippet(repo, j["id"], token):
+                for line in fetch_log_snippet(repo, run_id, j["id"], token):
                     print(line)
             sys.exit(0 if match.get("conclusion") == "success" else 1)
         if not wait:
